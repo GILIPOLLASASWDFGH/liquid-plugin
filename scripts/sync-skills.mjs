@@ -40,6 +40,7 @@ export const API_SKILLS = Object.freeze([
   "liquid-price",
   "liquid-price-alert",
   "liquid-tp-sl",
+  "notes-kit",
 ].sort());
 
 // Package folder to its platform key in docs/listing-prompts.json.
