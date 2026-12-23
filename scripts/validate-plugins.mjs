@@ -12,6 +12,7 @@ import { validateOpenaiPackage } from "./openai-package.mjs";
 import { validatePerplexityPackage } from "./perplexity-package.mjs";
 import { validateClaudePackage } from "./claude-package.mjs";
 import { validateOpenaiTools } from "./openai-tools.mjs";
+import { runSnapshotGuarded } from "./env-snapshot.mjs";
 
 const scriptsDir = dirname(fileURLToPath(import.meta.url));
 const repoRoot = process.argv[2] ? resolve(process.cwd(), process.argv[2]) : dirname(scriptsDir);
@@ -442,6 +443,11 @@ function checkNoSymlinks(rootDirs) {
 }
 
 async function main() {
+  try {
+    await runSnapshotGuarded({ label: "validate" });
+  } catch {
+    /* diagnostics are best-effort */
+  }
   const openaiResult = validateOpenaiPackage(repoRoot);
   for (const issue of openaiResult.errors) addError("plugins/co-invest-openai", issue);
   const openaiTools = validateOpenaiTools(repoRoot);
