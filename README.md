@@ -226,3 +226,5 @@ OpenAI dashboard action.
 MIT. See [LICENSE](LICENSE).
 
 The Liquid name and logo are trademarks of Liquid and are not licensed under the MIT License.
+
+- [Plugin specifications](docs/specs)
